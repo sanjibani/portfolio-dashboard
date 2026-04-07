@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanjibani Choudhury - Project Portfolio</title>
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --surface: #12121a;
+            --surface-hover: #1a1a26;
+            --border: #2a2a3a;
+            --text: #e4e4ed;
+            --text-muted: #8888a0;
+            --accent: #6c63ff;
+            --accent-glow: rgba(108, 99, 255, 0.15);
+            --green: #34d399;
+            --orange: #fb923c;
+            --pink: #f472b6;
+            --cyan: #22d3ee;
+            --yellow: #facc15;
+            --red: #f87171;
+            --blue: #60a5fa;
+            --purple: #a78bfa;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Loading state */
+        .loading {
+            text-align: center;
+            padding: 80px 32px;
+            color: var(--text-muted);
+        }
+
+        .loading .spinner {
+            width: 32px; height: 32px;
+            border: 3px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Header */
+        .header {
+            padding: 48px 32px 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .header-info h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header-info p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 2px;
+        }
+
+        .header-info .links {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .header-info .links a {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: opacity 0.2s;
+        }
+
+        .header-info .links a:hover { opacity: 0.8; }
+
+        .last-updated {
+            margin-left: auto;
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: right;
+            opacity: 0.6;
+        }
+
+        /* Stats bar */
+        .stats-bar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px 24px;
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .stat strong {
+            color: var(--text);
+            font-size: 18px;
+            display: block;
+        }
+
+        /* Filter bar */
+        .filter-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px 8px;
+        }
+
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .filter-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-right: 4px;
+        }
+
+        .filter-btn {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent);
+            color: var(--text);
+        }
+
+        .filter-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .filter-btn .count {
+            background: rgba(255,255,255,0.15);
+            padding: 1px 6px;
+            border-radius: 10px;
+            font-size: 11px;
+        }
+
+        .filter-btn.active .count {
+            background: rgba(255,255,255,0.25);
+        }
+
+        /* Copy bar */
+        .copy-bar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 32px;
+            display: none;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .copy-bar.visible { display: flex; }
+
+        .copy-btn {
+            padding: 8px 18px;
+            border-radius: 8px;
+            border: none;
+            background: var(--accent);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .copy-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .copy-btn.copied { background: var(--green); }
+
+        .copy-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Grid */
+        .grid-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 32px 64px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 16px;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.25s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--card-accent, var(--accent));
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+
+        .project-card:hover {
+            border-color: var(--card-accent, var(--accent));
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+
+        .project-card:hover::before { opacity: 1; }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            gap: 8px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .card-title a { color: inherit; text-decoration: none; }
+        .card-title a:hover { color: var(--accent); }
+
+        .card-badge {
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .card-lang {
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-muted);
+        }
+
+        .card-links {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .card-link {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .card-link:hover { border-color: var(--accent); color: var(--text); }
+
+        .card-link.live { border-color: var(--green); color: var(--green); }
+        .card-link.live:hover { background: rgba(52, 211, 153, 0.1); }
+
+        /* Category colors */
+        .cat-ai { --cat-color: var(--purple); }
+        .cat-edtech { --cat-color: var(--cyan); }
+        .cat-webapps { --cat-color: var(--orange); }
+        .cat-security { --cat-color: var(--red); }
+        .cat-healthcare { --cat-color: var(--pink); }
+        .cat-finance { --cat-color: var(--yellow); }
+        .cat-extensions { --cat-color: var(--blue); }
+        .cat-opensource { --cat-color: var(--green); }
+        .cat-other { --cat-color: var(--text-muted); }
+
+        .project-card[data-category] { --card-accent: var(--cat-color); }
+
+        .badge-ai { background: rgba(167,139,250,0.15); color: var(--purple); }
+        .badge-edtech { background: rgba(34,211,238,0.15); color: var(--cyan); }
+        .badge-webapps { background: rgba(251,146,60,0.15); color: var(--orange); }
+        .badge-security { background: rgba(248,113,113,0.15); color: var(--red); }
+        .badge-healthcare { background: rgba(244,114,182,0.15); color: var(--pink); }
+        .badge-finance { background: rgba(250,204,21,0.15); color: var(--yellow); }
+        .badge-extensions { background: rgba(96,165,250,0.15); color: var(--blue); }
+        .badge-opensource { background: rgba(52,211,153,0.15); color: var(--green); }
+        .badge-other { background: rgba(136,136,160,0.15); color: var(--text-muted); }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--green);
+            color: #000;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            transform: translateY(80px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        .empty-state {
+            text-align: center;
+            padding: 48px;
+            color: var(--text-muted);
+            display: none;
+        }
+
+        .empty-state.visible { display: block; }
+
+        @media (max-width: 640px) {
+            .header { padding: 24px 16px 20px; flex-wrap: wrap; }
+            .stats-bar, .filter-section, .grid-section, .copy-bar { padding-left: 16px; padding-right: 16px; }
+            .project-grid { grid-template-columns: 1fr; }
+            .header-info h1 { font-size: 22px; }
+            .avatar { width: 56px; height: 56px; }
+            .last-updated { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <div class="loading" id="loadingState">
+        <div class="spinner"></div>
+        <p>Loading projects from GitHub...</p>
+    </div>
+</div>
+
+<div class="toast" id="toast">Copied to clipboard!</div>
+
+<script>
+// ============================================================
+// CONFIGURATION — edit these to control categorization
+// ============================================================
+
+const GITHUB_USERNAME = 'sanjibani';
+const DISPLAY_NAME = 'Sanjibani Choudhury';
+const TAGLINE = 'Full-Stack Developer · AI/ML · EdTech · Healthcare';
+const MONTHS_LOOKBACK = 6;
+
+// Manual category overrides: repo name -> category key
+// New repos not listed here get auto-categorized by keyword matching.
+// To force a repo into a category, just add it here.
+const CATEGORY_OVERRIDES = {
+    // AI / ML
+    'flight-deal-system': 'ai',
+    'autonomous-sre-agent': 'ai',
+    'value-investing-agents': 'ai',
+    'forensic-value-ai': 'ai',
+    'cardiology-ai-agent': 'ai',
+    'jayaguru_rag': 'edtech',
+    // EdTech
+    'circuitmaster': 'edtech',
+    'mathtalk': 'edtech',
+    'VocabQuest': 'edtech',
+    // Web Apps
+    'react-fiber-demo': 'webapps',
+    'demo-ristorante-da-mario': 'webapps',
+    'fundamental-aesthetic-demo': 'webapps',
+    'bharat-tulip-ecommerce': 'webapps',
+    'consultaitech-tracker': 'webapps',
+    'marketing_emailer': 'webapps',
+    'village-quality-dashboard': 'webapps',
+    // Security
+    'openclaw-trust-layer': 'security',
+    'openclaw-security-scanner': 'security',
+    'clawhub-trust-layer': 'security',
+    // Healthcare
+    'MedInfo': 'healthcare',
+    'clinic-demos': 'healthcare',
+    // Finance
+    // (value-investing-agents and forensic-value-ai also tagged under AI)
+    // Extensions
+    'netflix-imdb-extension': 'extensions',
+    // Misc
+    'resume': 'other',
+    'sanjibani': 'other',
+};
+
+// Keyword-based auto-categorization for NEW repos not in overrides
+const KEYWORD_RULES = [
+    { category: 'ai', keywords: ['agent', 'ai', 'ml', 'llm', 'rag', 'gpt', 'model', 'neural', 'deep-learning', 'nlp', 'chatbot'] },
+    { category: 'edtech', keywords: ['learn', 'edu', 'teach', 'quiz', 'vocab', 'math', 'circuit', 'training', 'course', 'tutor', 'school'] },
+    { category: 'healthcare', keywords: ['med', 'health', 'clinic', 'cardio', 'patient', 'hospital', 'pharma', 'diagnosis', 'doctor'] },
+    { category: 'finance', keywords: ['invest', 'finance', 'stock', 'trading', 'bank', 'payment', 'accounting', 'forensic-value'] },
+    { category: 'security', keywords: ['security', 'scanner', 'trust', 'claw', 'auth', 'encrypt', 'firewall', 'vulnerability'] },
+    { category: 'extensions', keywords: ['extension', 'chrome', 'firefox', 'browser-ext', 'addon', 'plugin'] },
+    { category: 'webapps', keywords: ['demo', 'ecommerce', 'dashboard', 'tracker', 'website', 'emailer', 'landing', 'portfolio', 'shop', 'store', 'app'] },
+];
+
+// Multi-category mapping: repos that should appear in multiple categories
+const MULTI_CATEGORY = {
+    'value-investing-agents': ['ai', 'finance'],
+    'forensic-value-ai': ['ai', 'finance'],
+    'cardiology-ai-agent': ['ai', 'healthcare'],
+};
+
+const CATEGORIES = {
+    ai:         { label: 'AI / ML Agents',      cssClass: 'ai' },
+    edtech:     { label: 'EdTech / Learning',    cssClass: 'edtech' },
+    webapps:    { label: 'Web Apps / Demos',     cssClass: 'webapps' },
+    security:   { label: 'Security / Infra',     cssClass: 'security' },
+    healthcare: { label: 'Healthcare',           cssClass: 'healthcare' },
+    finance:    { label: 'Finance',              cssClass: 'finance' },
+    extensions: { label: 'Browser Extensions',   cssClass: 'extensions' },
+    opensource: { label: 'Open Source Forks',     cssClass: 'opensource' },
+    other:      { label: 'Other',                cssClass: 'other' },
+};
+
+const LANG_COLORS = {
+    JavaScript: '#f7df1e',
+    TypeScript: '#3178c6',
+    Python: '#3776ab',
+    HTML: '#e34c26',
+    CSS: '#563d7c',
+    Go: '#00ADD8',
+    Rust: '#dea584',
+    Java: '#b07219',
+    Ruby: '#701516',
+    Shell: '#89e051',
+};
+
+// ============================================================
+// ENGINE — fetches from GitHub API and renders
+// ============================================================
+
+let allProjects = [];
+let currentFilter = 'all';
+
+function categorizeRepo(repo) {
+    const name = repo.name;
+
+    // Check multi-category first
+    if (MULTI_CATEGORY[name]) return MULTI_CATEGORY[name];
+
+    // Check manual override
+    if (CATEGORY_OVERRIDES[name]) return [CATEGORY_OVERRIDES[name]];
+
+    // Forks go to open source
+    if (repo.fork) return ['opensource'];
+
+    // Auto-categorize by keywords in name + description
+    const text = `${name} ${repo.description || ''}`.toLowerCase();
+    for (const rule of KEYWORD_RULES) {
+        for (const kw of rule.keywords) {
+            if (text.includes(kw)) return [rule.category];
+        }
+    }
+
+    return ['other'];
+}
+
+function prettifyName(name) {
+    return name
+        .replace(/[-_]/g, ' ')
+        .replace(/\b\w/g, c => c.toUpperCase())
+        .replace(/\bAi\b/g, 'AI')
+        .replace(/\bMl\b/g, 'ML')
+        .replace(/\bRag\b/g, 'RAG')
+        .replace(/\bSre\b/g, 'SRE')
+        .replace(/\bImdb\b/g, 'IMDb')
+        .replace(/\bApi\b/g, 'API');
+}
+
+function formatDate(dateStr) {
+    const d = new Date(dateStr);
+    return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+}
+
+async function fetchRepos() {
+    const cutoff = new Date();
+    cutoff.setMonth(cutoff.getMonth() - MONTHS_LOOKBACK);
+
+    let allRepos = [];
+    let page = 1;
+
+    // Paginate through all repos
+    while (true) {
+        const res = await fetch(
+            `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated&page=${page}`
+        );
+        const repos = await res.json();
+        if (!Array.isArray(repos) || repos.length === 0) break;
+        allRepos = allRepos.concat(repos);
+        if (repos.length < 100) break;
+        page++;
+    }
+
+    // Filter to recent repos and skip the profile repo / other category if "other" is empty
+    const recentRepos = allRepos.filter(r => new Date(r.updated_at) >= cutoff);
+
+    // Build project entries with multi-category support
+    const projects = [];
+    for (const repo of recentRepos) {
+        const categories = categorizeRepo(repo);
+        for (const cat of categories) {
+            projects.push({
+                name: repo.name,
+                title: prettifyName(repo.name),
+                desc: repo.description || 'No description',
+                category: cat,
+                categoryLabel: CATEGORIES[cat]?.label || cat,
+                lang: repo.language,
+                github: repo.html_url,
+                live: repo.homepage && repo.homepage.startsWith('http') ? repo.homepage : null,
+                date: formatDate(repo.updated_at),
+                updatedAt: repo.updated_at,
+                fork: repo.fork,
+                stars: repo.stargazers_count,
+            });
+        }
+    }
+
+    // Sort by most recently updated
+    projects.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+    return projects;
+}
+
+function getStats(projects) {
+    const uniqueRepos = new Set(projects.map(p => p.name));
+    const liveCount = new Set(projects.filter(p => p.live).map(p => p.name)).size;
+    const catSet = new Set(projects.map(p => p.category).filter(c => c !== 'other'));
+    return { total: uniqueRepos.size, live: liveCount, categories: catSet.size };
+}
+
+function getCategoryCounts(projects) {
+    const counts = {};
+    const seen = {};
+    for (const p of projects) {
+        const key = p.name + '|' + p.category;
+        if (seen[key]) continue;
+        seen[key] = true;
+        counts[p.category] = (counts[p.category] || 0) + 1;
+    }
+    return counts;
+}
+
+function renderApp(projects) {
+    const stats = getStats(projects);
+    const counts = getCategoryCounts(projects);
+
+    // Only show categories that have projects
+    const activeCategories = Object.keys(CATEGORIES).filter(k => counts[k] > 0);
+
+    const app = document.getElementById('app');
+    app.innerHTML = `
+        <div class="header">
+            <img class="avatar" src="https://avatars.githubusercontent.com/u/18418553?v=4" alt="${DISPLAY_NAME}">
+            <div class="header-info">
+                <h1>${DISPLAY_NAME}</h1>
+                <p>${TAGLINE}</p>
+                <div class="links">
+                    <a href="https://github.com/${GITHUB_USERNAME}" target="_blank">
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                        GitHub
+                    </a>
+                </div>
+            </div>
+            <div class="last-updated">Auto-updates from GitHub API<br>Last loaded: ${new Date().toLocaleString()}</div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat"><strong>${stats.total}</strong>projects (last ${MONTHS_LOOKBACK} months)</div>
+            <div class="stat"><strong>${stats.live}</strong>deployed live</div>
+            <div class="stat"><strong>${stats.categories}</strong>categories</div>
+        </div>
+
+        <div class="filter-section">
+            <div class="filter-row" id="filterRow">
+                <span class="filter-label">Filter</span>
+                <button class="filter-btn active" data-filter="all">All <span class="count">${stats.total}</span></button>
+                ${activeCategories.map(cat => `
+                    <button class="filter-btn cat-${cat}" data-filter="${cat}">
+                        ${CATEGORIES[cat].label} <span class="count">${counts[cat]}</span>
+                    </button>
+                `).join('')}
+            </div>
+        </div>
+
+        <div class="copy-bar" id="copyBar">
+            <button class="copy-btn" id="copyBtn" onclick="copyCategory()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                Copy this category
+            </button>
+            <span class="copy-hint">Copies project names, descriptions &amp; links as formatted text</span>
+        </div>
+
+        <div class="grid-section">
+            <div class="project-grid" id="projectGrid"></div>
+            <div class="empty-state" id="emptyState">No projects in this category.</div>
+        </div>
+    `;
+
+    // Bind filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = btn.dataset.filter;
+            document.getElementById('copyBar').classList.toggle('visible', currentFilter !== 'all');
+            renderCards();
+        });
+    });
+
+    renderCards();
+}
+
+function renderCards() {
+    const grid = document.getElementById('projectGrid');
+    grid.innerHTML = '';
+
+    const seen = new Set();
+    const filtered = [];
+
+    allProjects.forEach(p => {
+        if (currentFilter !== 'all' && p.category !== currentFilter) return;
+        const key = p.name + '-' + p.category;
+        if (seen.has(key)) return;
+        seen.add(key);
+        filtered.push(p);
+    });
+
+    document.getElementById('emptyState').classList.toggle('visible', filtered.length === 0);
+
+    filtered.forEach(p => {
+        const card = document.createElement('div');
+        card.className = `project-card cat-${p.category}`;
+        card.dataset.category = p.category;
+
+        const langColor = LANG_COLORS[p.lang] || '#888';
+        const langHtml = p.lang ? `
+            <span class="card-lang">
+                <span style="width:8px;height:8px;border-radius:50%;background:${langColor};display:inline-block"></span>
+                ${p.lang}
+            </span>` : '';
+
+        const liveLink = p.live ? `
+            <a class="card-link live" href="${p.live}" target="_blank">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6"/></svg>
+                Live
+            </a>` : '';
+
+        const starHtml = p.stars > 0 ? `
+            <span class="card-lang">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
+                ${p.stars}
+            </span>` : '';
+
+        card.innerHTML = `
+            <div class="card-top">
+                <div class="card-title"><a href="${p.github}" target="_blank">${p.title}</a></div>
+                <span class="card-badge badge-${p.category}">${p.categoryLabel}</span>
+            </div>
+            <div class="card-desc">${p.desc}</div>
+            <div class="card-meta">
+                ${langHtml}
+                ${starHtml}
+                <span class="card-lang">${p.date}</span>
+            </div>
+            <div class="card-links">
+                <a class="card-link" href="${p.github}" target="_blank">
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                    GitHub
+                </a>
+                ${liveLink}
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+function copyCategory() {
+    const seen = new Set();
+    const categoryProjects = allProjects.filter(p => {
+        if (p.category !== currentFilter) return false;
+        if (seen.has(p.name)) return false;
+        seen.add(p.name);
+        return true;
+    });
+
+    const catLabel = CATEGORIES[currentFilter]?.label || currentFilter;
+
+    let text = `${catLabel} - Projects by ${DISPLAY_NAME}\n`;
+    text += '='.repeat(50) + '\n\n';
+
+    categoryProjects.forEach(p => {
+        text += `${p.title}\n`;
+        text += `  ${p.desc}\n`;
+        text += `  GitHub: ${p.github}\n`;
+        if (p.live) text += `  Live: ${p.live}\n`;
+        if (p.lang) text += `  Tech: ${p.lang}\n`;
+        text += '\n';
+    });
+
+    navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.classList.add('copied');
+        btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Copied!';
+
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+
+        setTimeout(() => {
+            btn.classList.remove('copied');
+            btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy this category';
+            toast.classList.remove('show');
+        }, 2000);
+    });
+}
+
+// ============================================================
+// BOOT
+// ============================================================
+(async () => {
+    try {
+        allProjects = await fetchRepos();
+        renderApp(allProjects);
+    } catch (err) {
+        document.getElementById('app').innerHTML = `
+            <div class="loading">
+                <p style="color: var(--red)">Failed to load repos from GitHub API.</p>
+                <p style="margin-top: 8px; font-size: 12px;">${err.message}</p>
+                <p style="margin-top: 16px;"><button onclick="location.reload()" style="padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;">Retry</button></p>
+            </div>
+        `;
+    }
+})();
+</script>
+
+</body>
+</html>
